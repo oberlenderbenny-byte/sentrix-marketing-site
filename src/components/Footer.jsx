@@ -13,6 +13,20 @@ export default function Footer() {
           <Link to="/contact" className="hover:text-white transition-colors">Contact us</Link>
           <Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link>
         </div>
+        <a
+          href="https://innovationisrael.org.il/en/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="opacity-90 hover:opacity-100 transition-opacity"
+        >
+          <img
+            src="/images/iia-award-badge.svg"
+            alt="Awarded an investment by the Israel Innovation Authority"
+            className="h-20 w-auto"
+            width="100"
+            height="80"
+          />
+        </a>
         <span className="text-[12px]" style={{ color: "#4a5f7a" }}>© 2026 Sentrix. All rights reserved.</span>
       </div>
     </footer>

@@ -58,6 +58,40 @@ export default function About() {
         </div>
       </section>
 
+      <section className="px-6 md:px-16 py-16 border-t border-border">
+        <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center gap-8 md:gap-12">
+          <a
+            href="https://innovationisrael.org.il/en/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0"
+          >
+            <img
+              src="/images/iia-award-badge.svg"
+              alt="Awarded an investment by the Israel Innovation Authority"
+              className="w-56 h-auto"
+              width="224"
+              height="179"
+              loading="lazy"
+            />
+          </a>
+          <div>
+            <span className="inline-block text-xs font-bold tracking-[1.5px] uppercase text-accent mb-3">
+              Backed by the Israel Innovation Authority
+            </span>
+            <h2 className="text-2xl md:text-3xl font-extrabold text-white leading-tight mb-4">
+              Proud to be awarded an investment by the Israel Innovation Authority
+            </h2>
+            <p className="text-[15.5px] text-textDim leading-relaxed">
+              Sentrix was selected for the Israel Innovation Authority's Tnufa program, which backs early-stage
+              Israeli technology ventures. The investment supports our next stage of R&amp;D: connecting a wider
+              range of physical sensors, validating detection across real-world alert scenarios, and preparing the
+              platform for pilot deployments with design partners.
+            </p>
+          </div>
+        </div>
+      </section>
+
       <section className="px-6 md:px-16 py-20 border-t border-border text-center">
         <h2 className="text-2xl md:text-3xl font-extrabold text-white mb-5">See it on your own locations</h2>
         <p className="text-textDim max-w-xl mx-auto mb-8">

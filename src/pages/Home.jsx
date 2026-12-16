@@ -5,7 +5,7 @@ import CategoryBar from "../components/CategoryBar";
 import Footer from "../components/Footer";
 import FloorPlanBg from "../components/FloorPlanBg";
 import SelfServeC2 from "../components/SelfServeC2";
-import { IconBolt, IconTarget } from "../components/icons";
+import { IconBolt, IconTarget, IconShield } from "../components/icons";
 import { categories } from "../data/categories";
 import useDocumentMeta from "../hooks/useDocumentMeta";
 
@@ -32,7 +32,45 @@ const DIFFERENTIATOR_SLIDES = [
     theme: "orange",
     icon: IconTarget,
   },
+  {
+    eyebrow: "Backed by the Israel Innovation Authority",
+    title: "Awarded an investment by the Israel Innovation Authority",
+    body: "Israel's national technology agency selected Sentrix for its Tnufa program, backing our next stage of R&D.",
+    cta: "Learn more about Sentrix",
+    action: "link",
+    href: "/about",
+    theme: "mint",
+    icon: IconShield,
+  },
 ];
+
+// Full Tailwind class strings per theme (kept literal so the JIT picks them up).
+const DIFFERENTIATOR_THEMES = {
+  gold: {
+    card: "bg-panel/95 border-[#fac775]/55",
+    cardHover: "hover:border-[#fac775]",
+    iconWrap: "bg-[#fac775]/15 text-[#fac775]",
+    text: "text-[#fac775]",
+    dotOn: "w-4 bg-[#fac775]",
+    dotOff: "w-1 bg-[#fac775]/30",
+  },
+  orange: {
+    card: "bg-[#1a1207]/95 border-[#d47820]/55",
+    cardHover: "hover:border-[#d47820]",
+    iconWrap: "bg-[#d47820]/15 text-[#d47820]",
+    text: "text-[#d47820]",
+    dotOn: "w-4 bg-[#d47820]",
+    dotOff: "w-1 bg-[#d47820]/30",
+  },
+  mint: {
+    card: "bg-[#04161a]/95 border-[#7ef5dd]/55",
+    cardHover: "hover:border-[#7ef5dd]",
+    iconWrap: "bg-[#7ef5dd]/15 text-[#7ef5dd]",
+    text: "text-[#7ef5dd]",
+    dotOn: "w-4 bg-[#7ef5dd]",
+    dotOff: "w-1 bg-[#7ef5dd]/30",
+  },
+};
 
 // Slower cadence gives each slide's two lines of copy enough time to read
 // comfortably before it rotates; hover/manual navigation still pause or
@@ -50,6 +88,9 @@ export default function Home() {
   const selfServeRef = useRef(null);
   const barWrapperRef = useRef(null);
   const [showBar, setShowBar] = useState(false);
+  // Height of the fixed bottom CategoryBar, so the page can reserve the same
+  // space under the footer and the bar never covers it.
+  const [barHeight, setBarHeight] = useState(0);
   const [activeCategory, setActiveCategory] = useState(null);
   const [differentiatorIdx, setDifferentiatorIdx] = useState(0);
   const [differentiatorPaused, setDifferentiatorPaused] = useState(false);
@@ -130,6 +171,14 @@ export default function Home() {
     mainRef.current?.scrollIntoView({ behavior: "smooth" });
   };
 
+  useEffect(() => {
+    const el = barWrapperRef.current;
+    if (!el || typeof ResizeObserver === "undefined") return;
+    const ro = new ResizeObserver(() => setBarHeight(el.offsetHeight));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+
   const scrollToSelfServe = () => {
     selfServeRef.current?.scrollIntoView({ behavior: "smooth" });
   };
@@ -156,6 +205,7 @@ export default function Home() {
     }
   };
   const DifferentiatorIcon = activeDifferentiator.icon;
+  const dTheme = DIFFERENTIATOR_THEMES[activeDifferentiator.theme];
 
   return (
     <div>
@@ -196,18 +246,18 @@ export default function Home() {
             onMouseEnter={() => setDifferentiatorPaused(true)}
             onMouseLeave={() => setDifferentiatorPaused(false)}
             className={`group sm:hidden mt-5 block w-full max-w-sm text-left cursor-pointer backdrop-blur border rounded-lg px-4 py-3.5 shadow-[0_16px_40px_rgba(0,0,0,0.5)] transition-colors ${
-              activeDifferentiator.theme === "gold" ? "bg-panel/95 border-[#fac775]/55" : "bg-[#1a1207]/95 border-[#d47820]/55"
+              dTheme.card
             }`}
           >
             <div key={differentiatorIdx} className="banner-fade">
               <div className="flex items-center gap-2 mb-2">
                 <span className={`w-5 h-5 rounded-full flex items-center justify-center ${
-                  activeDifferentiator.theme === "gold" ? "bg-[#fac775]/15 text-[#fac775]" : "bg-[#d47820]/15 text-[#d47820]"
+                  dTheme.iconWrap
                 }`}>
                   <DifferentiatorIcon size={11} />
                 </span>
                 <span className={`text-[9px] font-bold tracking-[1.5px] uppercase ${
-                  activeDifferentiator.theme === "gold" ? "text-[#fac775]" : "text-[#d47820]"
+                  dTheme.text
                 }`}>
                   {activeDifferentiator.eyebrow}
                 </span>
@@ -219,7 +269,7 @@ export default function Home() {
                 {activeDifferentiator.body}
               </p>
               <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${
-                activeDifferentiator.theme === "gold" ? "text-[#fac775]" : "text-[#d47820]"
+                dTheme.text
               }`}>
                 {activeDifferentiator.cta}
                 <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="transition-transform group-hover:translate-x-0.5">
@@ -241,8 +291,8 @@ export default function Home() {
                     <span
                       className={`block h-1 rounded-full transition-all ${
                         i === differentiatorIdx
-                          ? slide.theme === "gold" ? "w-4 bg-[#fac775]" : "w-4 bg-[#d47820]"
-                          : slide.theme === "gold" ? "w-1 bg-[#fac775]/30" : "w-1 bg-[#d47820]/30"
+                          ? DIFFERENTIATOR_THEMES[slide.theme].dotOn
+                          : DIFFERENTIATOR_THEMES[slide.theme].dotOff
                       }`}
                     />
                   </button>
@@ -263,18 +313,18 @@ export default function Home() {
           onMouseEnter={() => setDifferentiatorPaused(true)}
           onMouseLeave={() => setDifferentiatorPaused(false)}
           className={`group hidden sm:block absolute top-28 right-6 md:right-16 z-20 w-[280px] text-left cursor-pointer backdrop-blur border rounded-lg px-5 py-4 shadow-[0_16px_40px_rgba(0,0,0,0.5)] transition-colors ${
-            activeDifferentiator.theme === "gold" ? "bg-panel/95 border-[#fac775]/55 hover:border-[#fac775]" : "bg-[#1a1207]/95 border-[#d47820]/55 hover:border-[#d47820]"
+            `${dTheme.card} ${dTheme.cardHover}`
           }`}
         >
           <div key={differentiatorIdx} className="banner-fade">
             <div className="flex items-center gap-2 mb-2.5">
               <span className={`w-6 h-6 rounded-full flex items-center justify-center ${
-                activeDifferentiator.theme === "gold" ? "bg-[#fac775]/15 text-[#fac775]" : "bg-[#d47820]/15 text-[#d47820]"
+                dTheme.iconWrap
               }`}>
                 <DifferentiatorIcon size={13} />
               </span>
               <span className={`text-[10px] font-bold tracking-[1.5px] uppercase ${
-                activeDifferentiator.theme === "gold" ? "text-[#fac775]" : "text-[#d47820]"
+                dTheme.text
               }`}>
                 {activeDifferentiator.eyebrow}
               </span>
@@ -286,7 +336,7 @@ export default function Home() {
               {activeDifferentiator.body}
             </p>
             <span className={`inline-flex items-center gap-1.5 text-xs font-bold ${
-              activeDifferentiator.theme === "gold" ? "text-[#fac775]" : "text-[#d47820]"
+              dTheme.text
             }`}>
               {activeDifferentiator.cta}
               <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" className="transition-transform group-hover:translate-x-0.5">
@@ -308,8 +358,8 @@ export default function Home() {
                   <span
                     className={`block h-1 rounded-full transition-all ${
                       i === differentiatorIdx
-                        ? slide.theme === "gold" ? "w-4 bg-[#fac775]" : "w-4 bg-[#d47820]"
-                        : slide.theme === "gold" ? "w-1 bg-[#fac775]/30" : "w-1 bg-[#d47820]/30"
+                        ? DIFFERENTIATOR_THEMES[slide.theme].dotOn
+                        : DIFFERENTIATOR_THEMES[slide.theme].dotOff
                     }`}
                   />
                 </button>
@@ -351,6 +401,7 @@ export default function Home() {
       <SelfServeC2 ref={selfServeRef} />
 
       <Footer />
+      <div aria-hidden="true" style={{ height: barHeight }} />
 
       {/* Full-height hover column — signals that each bottom-bar item opens a
           full menu below it, not just a category label. Position is derived
