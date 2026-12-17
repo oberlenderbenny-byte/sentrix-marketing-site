@@ -33,6 +33,7 @@ const ROUTES = [
   "/solutions/banking",
   "/solutions/warehouse",
   "/solutions/corporate",
+  "/solutions/datacenter",
   "/solutions/technology",
   "/pricing",
   "/about",

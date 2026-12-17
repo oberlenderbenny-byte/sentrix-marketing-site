@@ -45,6 +45,14 @@ const CAPABILITY_BY_SLUG = {
     image: "/images/cap-investigate.jpg",
     imageAlt: "AI-zoned floor schematic with sensors and access points plotted",
   },
+  datacenter: {
+    eyebrow: "A console built for the data center floor",
+    title: "The whole facility in one 3D view, ready for patrol robots",
+    description:
+      "Data center mode turns your floor plans into a live 3D model of the building: every zone with its status, the yard and perimeter, and every camera one click away. It is built to work with indoor patrol robots: each robot's position and route on the plan, and the nearest one sent to an alert with its camera opening on screen. Robot integration is in development and runs in simulation today.",
+    image: "/images/cap-dc-console.jpg",
+    imageAlt: "Sentrix data center console: 3D building model with patrol robots on their routes",
+  },
 };
 
 

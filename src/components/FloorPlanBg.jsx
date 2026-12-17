@@ -78,6 +78,21 @@ function buildVariant(slug, hex) {
         ${pin(1300, 460, C, "4.9s,3.92s", true, "door")}
         ${pin(800, 720, C, "0.6s,0.48s", false, "cam")}`;
     }
+    case "datacenter": {
+      // Data hall with rack rows, a mantrap at the entry, plant rooms on the side
+      const rows = [200, 320, 440, 560, 680]
+        .map((y) => `<rect x='200' y='${y}' width='760' height='44' fill='none' stroke='rgba(${C},0.35)' stroke-width='2'/>`)
+        .join("");
+      return `${outer(C)}${rows}
+        <line x1='1100' y1='60' x2='1100' y2='840' stroke='rgba(${C},0.28)' stroke-width='2'/>
+        <rect x='1100' y='60' width='440' height='360' fill='rgba(${C},0.1)' stroke='rgba(${C},0.4)' stroke-width='3'/>
+        <rect x='1100' y='460' width='440' height='380' fill='rgba(${C},0.08)' stroke='rgba(${C},0.32)' stroke-width='3'/>
+        <rect x='60' y='380' width='90' height='140' fill='rgba(${C},0.16)' stroke='rgba(${C},0.55)' stroke-width='4'/>
+        ${spark(C)}
+        ${pin(105, 450, C, "4.2s,3.36s", false, "door")}
+        ${pin(580, 380, C, "4.9s,3.92s", true, "cam")}
+        ${pin(1320, 240, C, "0.6s,0.48s", false, "dot")}`;
+    }
     case "technology": {
       // Server-rack grid + a NOC/dashboard zone
       const cols = [140, 220, 300, 380, 460, 540, 620];

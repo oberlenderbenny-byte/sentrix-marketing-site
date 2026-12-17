@@ -72,6 +72,24 @@ export const categories = [
     ],
   },
   {
+    slug: "datacenter",
+    name: "Data centers",
+    accent: "#84cc16",
+    image: "/images/datacenter.jpg",
+    tagline: "Mantraps, cages, and plant rooms, under one watch",
+    blurb: "A dedicated data center profile: badge-gated mantraps, per-cage access, and power and cooling rooms correlated with physical security.",
+    subcategories: ["Mantrap & cage access", "Power & cooling rooms", "NOC / SOC control rooms"],
+    description:
+      "Sentrix has a dedicated data center profile. It reads your plans for data halls, cages, mantraps, meet-me rooms, and power and cooling plant, and recommends the right sensor for each: badge readers on every mantrap and cage, leak and temperature sensors in UPS and cooling rooms, and a panic button in the NOC. Physical and environmental signals are correlated into one incident, and operators get a step-by-step procedure for each. For a tailgated mantrap: keep the inner door locked, verify identity over the intercom, and release only with human approval.",
+    useCases: [
+      "Tailgating through a badge-gated mantrap",
+      "Customer cage access checked against the day's approved visits",
+      "Activity in a data hall outside working hours",
+      "Power event in the UPS room followed by a temperature rise",
+      "Water leak in a cooling room, correlated with temperature sensors",
+    ],
+  },
+  {
     slug: "technology",
     name: "Technology",
     accent: "#06b6d4",

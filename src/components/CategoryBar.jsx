@@ -55,14 +55,19 @@ export default function CategoryBar({ active, onActiveChange = () => {} }) {
         )}
       </AnimatePresence>
 
-      <div className="bg-bg border-t border-border h-16 flex items-stretch">
+      {/* Below md the categories don't fit side by side, so the row scrolls
+          sideways instead of squeezing and wrapping the labels. */}
+      <div
+        className="bg-bg border-t border-border h-16 flex items-stretch overflow-x-auto md:overflow-visible"
+        style={{ scrollbarWidth: "none" }}
+      >
         {categories.map((c) => (
           <button
             key={c.slug}
             onMouseEnter={() => onActiveChange(c.slug)}
             onFocus={() => onActiveChange(c.slug)}
             onClick={() => navigate(`/solutions/${c.slug}`)}
-            className="flex-1 flex items-center justify-center text-sm md:text-[15px] font-semibold transition-colors border-r border-border last:border-r-0"
+            className="shrink-0 px-5 whitespace-nowrap md:shrink md:px-0 md:whitespace-normal md:flex-1 flex items-center justify-center text-sm md:text-[15px] font-semibold transition-colors border-r border-border last:border-r-0"
             style={{ color: active === c.slug ? c.accent : "#93a7c2" }}
           >
             {c.name}

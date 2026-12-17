@@ -5,7 +5,7 @@ import CategoryBar from "../components/CategoryBar";
 import Footer from "../components/Footer";
 import FloorPlanBg from "../components/FloorPlanBg";
 import SelfServeC2 from "../components/SelfServeC2";
-import { IconBolt, IconTarget, IconShield } from "../components/icons";
+import { IconBolt, IconTarget, IconShield, IconLayers } from "../components/icons";
 import { categories } from "../data/categories";
 import useDocumentMeta from "../hooks/useDocumentMeta";
 
@@ -21,6 +21,16 @@ const DIFFERENTIATOR_SLIDES = [
     action: "self-serve",
     theme: "gold",
     icon: IconBolt,
+  },
+  {
+    eyebrow: "New: data center solution",
+    title: "A dedicated solution for data centers",
+    body: "Mantraps, customer cages, and power and cooling rooms in one 3D console, built for indoor patrol robots.",
+    cta: "See the data center solution",
+    action: "link",
+    href: "/solutions/datacenter",
+    theme: "lime",
+    icon: IconLayers,
   },
   {
     eyebrow: "Built for growth markets",
@@ -61,6 +71,14 @@ const DIFFERENTIATOR_THEMES = {
     text: "text-[#d47820]",
     dotOn: "w-4 bg-[#d47820]",
     dotOff: "w-1 bg-[#d47820]/30",
+  },
+  lime: {
+    card: "bg-[#0d1505]/95 border-[#84cc16]/55",
+    cardHover: "hover:border-[#84cc16]",
+    iconWrap: "bg-[#84cc16]/15 text-[#84cc16]",
+    text: "text-[#84cc16]",
+    dotOn: "w-4 bg-[#84cc16]",
+    dotOff: "w-1 bg-[#84cc16]/30",
   },
   mint: {
     card: "bg-[#04161a]/95 border-[#7ef5dd]/55",
